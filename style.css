@@ -2,6 +2,8 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: transparent;
+
 }
 
 :root {
@@ -50,6 +52,14 @@ body {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+}
+
+.paper-container {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
 }
 
 .paper-flipper {
