@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --page-background: #e9e4dc;
+    --hint-color: #91877a;
+    --paper-gap: 30px;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--page-background);
+    font-family: Georgia, serif;
+}
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    row-gap: var(--paper-gap);
+    padding: 24px 16px;
+}
+
+/*
+   The stage uses the final paper image's aspect ratio (585 x 968).
+   This keeps the visible, fully unfolded paper aligned with the stage
+   on both desktop and mobile. Its size can change; the gap cannot.
+*/
+.paper-stage {
+    width: min(88vw, 700px, calc((100svh - 150px) * 585 / 968));
+    aspect-ratio: 585 / 968;
+    position: relative;
+    perspective: 1500px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.paper-flipper {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg) rotateX(0deg);
+    will-change: transform;
+}
+
+.paper-side {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.paper-side img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.paper-side.front {
+    transform: rotateY(0deg);
+}
+
+.paper-side.back {
+    transform: rotateY(180deg);
+}
+
+/* The letter's unfolding scale is applied by JavaScript. */
+#letterImage {
+    transform: scale(0.35);
+    transform-origin: center;
+}
+
+.hint {
+    width: 100%;
+    min-height: 1.2em;
+    color: var(--hint-color);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+.hint.hidden {
+    opacity: 0;
+}
+
+.paper-stage.is-ready {
+    cursor: grab;
+}
+
+.paper-stage.is-dragging {
+    cursor: grabbing;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 20px 12px;
+    }
+
+    .paper-stage {
+        width: min(92vw, 700px, calc((100svh - 125px) * 585 / 968));
+    }
+
+    .hint {
+        font-size: 0.85rem;
+    }
+}

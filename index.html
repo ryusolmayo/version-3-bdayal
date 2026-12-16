@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e9e4dc">
+    <title>Special Letter For North</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <div class="paper-stage" id="paperStage" aria-label="Interactive birthday paper">
+            <div class="paper-flipper" id="paperFlipper">
+                <div class="paper-side front">
+                    <img
+                        id="letterImage"
+                        src="assets/paper/letter/frame-01.png"
+                        alt="Handwritten birthday letter"
+                        draggable="false"
+                    >
+                </div>
+                <div class="paper-side back">
+                    <img
+                        id="drawingImage"
+                        src="assets/paper/drawing.png"
+                        alt="Birthday drawing on the back of the paper"
+                        draggable="false"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <p class="hint" id="hint" aria-live="polite">Click to unfold</p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
